@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "FocusTube",
+  "description": "Turns YouTube into a focused search-and-watch experience by hiding algorithmic recommendations.",
+  "version": "0.1.4",
+  "action": {
+    "default_title": "FocusTube"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "css": [
+        "src/focustube.css"
+      ],
+      "js": [
+        "src/focustube.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://youtube.com/*",
+    "https://m.youtube.com/*"
+  ]
+}
